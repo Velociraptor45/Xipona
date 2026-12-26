@@ -82,8 +82,8 @@ public class RecipeEndpointsIntegrationTests
 
             // Assert
             using var assertScope = _fixture.CreateServiceScope();
-            result.Should().BeOfType<CreatedAtRoute<RecipeContract>>();
-            var createdResult = result as CreatedAtRoute<RecipeContract>;
+            result.Should().BeOfType<Created<RecipeContract>>();
+            var createdResult = result as Created<RecipeContract>;
             createdResult!.Value.Should().BeEquivalentTo(_fixture.ExpectedResult, opt => opt.Excluding(info =>
                 info.Path.EndsWith(".Id") || info.Path == "Id"));
 

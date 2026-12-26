@@ -63,10 +63,9 @@ public abstract class EndpointCommandWithReturnTypeTestsBase<TCommandConverterIn
         var result = await Fixture.ExecuteTestMethod();
 
         // Assert
-        result.Should().BeOfType<CreatedAtRoute<TReturnType>>();
-        var createdResult = result as CreatedAtRoute<TReturnType>;
+        result.Should().BeOfType<Created<TReturnType>>();
+        var createdResult = result as Created<TReturnType>;
         createdResult!.Value.Should().BeEquivalentTo(Fixture.ExpectedResult);
-        createdResult.RouteName.Should().StartWith("Get");
     }
 
     [Fact]

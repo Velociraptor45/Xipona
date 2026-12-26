@@ -794,7 +794,7 @@ public static class ItemEndpoints
             var command = commandConverter.ToDomain(contract);
             var itemId = await commandDispatcher.DispatchAsync(command, cancellationToken);
             
-            return Results.Created(new Uri($"/{_routeBase}/{itemId}", UriKind.Relative), itemId);
+            return Results.Created(new Uri($"/{_routeBase}/{itemId.Value}", UriKind.Relative), itemId.Value);
         }
         catch (DomainException e)
         {

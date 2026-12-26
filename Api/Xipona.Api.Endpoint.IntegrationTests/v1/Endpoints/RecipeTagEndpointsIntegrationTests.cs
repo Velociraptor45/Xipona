@@ -49,9 +49,9 @@ public class RecipeTagEndpointsIntegrationTests
 
             // Assert
             result.Should().NotBeNull();
-            result.Should().BeOfType<CreatedAtRoute<RecipeTagContract>>();
+            result.Should().BeOfType<Created<RecipeTagContract>>();
 
-            var createdResult = (CreatedAtRoute<RecipeTagContract>)result;
+            var createdResult = (Created<RecipeTagContract>)result;
             createdResult.Value.Should().NotBeNull();
 
             var createdContract = createdResult.Value!;
