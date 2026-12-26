@@ -176,7 +176,7 @@ public static class StoreEndpoints
         var model = await commandDispatcher.DispatchAsync(command, cancellationToken);
         var contract = contractConverter.ToContract(model);
 
-        return Results.CreatedAtRoute("GetStoreById", new { id = contract.Id }, contract);
+        return Results.Created(new Uri($"/{_routeBase}/{contract.Id}", UriKind.Relative), contract);
     }
 
     private static IEndpointRouteBuilder RegisterModifyStore(this IEndpointRouteBuilder builder)

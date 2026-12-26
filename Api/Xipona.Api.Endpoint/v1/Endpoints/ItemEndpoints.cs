@@ -420,7 +420,8 @@ public static class ItemEndpoints
             var command = new CreateItemCommand(model);
             var result = await commandDispatcher.DispatchAsync(command, cancellationToken);
             var createdContract = contractConverter.ToContract(result);
-            return Results.CreatedAtRoute("GetItemById", new { id = createdContract.Id }, createdContract);
+            
+            return Results.Created(new Uri($"/{_routeBase}/{createdContract.Id}", UriKind.Relative), createdContract);
         }
         catch (DomainException e)
         {
@@ -462,7 +463,8 @@ public static class ItemEndpoints
             var command = new CreateItemWithTypesCommand(model);
             var result = await commandDispatcher.DispatchAsync(command, cancellationToken);
             var createdContract = contractConverter.ToContract(result);
-            return Results.CreatedAtRoute("GetItemById", new { id = createdContract.Id }, createdContract);
+            
+            return Results.Created(new Uri($"/{_routeBase}/{createdContract.Id}", UriKind.Relative), createdContract);
         }
         catch (DomainException e)
         {
@@ -791,7 +793,8 @@ public static class ItemEndpoints
         {
             var command = commandConverter.ToDomain(contract);
             var itemId = await commandDispatcher.DispatchAsync(command, cancellationToken);
-            return Results.CreatedAtRoute("GetItemById", new { id = itemId.Value }, itemId.Value);
+            
+            return Results.Created(new Uri($"/{_routeBase}/{itemId}", UriKind.Relative), itemId);
         }
         catch (DomainException e)
         {
