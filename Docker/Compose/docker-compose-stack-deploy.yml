@@ -18,7 +18,7 @@ services:
       - xipona-db-password
 
   Api:
-    image: velocir4ptor/xipona-api:0.14.0
+    image: velocir4ptor/xipona-api:0.14.1
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       XIPONA_CORS_ORIGIN__0: 
@@ -73,7 +73,7 @@ services:
   #     - xipona
 
   Frontend:
-    image: velocir4ptor/xipona-frontend:0.14.0
+    image: velocir4ptor/xipona-frontend:0.14.1
     environment:
       XIPONA_API_URL: http://<api-url>:12489/v1
       # uncomment this for log collection

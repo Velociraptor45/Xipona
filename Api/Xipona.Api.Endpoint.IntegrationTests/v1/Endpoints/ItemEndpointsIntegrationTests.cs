@@ -1339,8 +1339,8 @@ public class ItemEndpointsIntegrationTests
 
             // Assert
             result.Should().NotBeNull();
-            result.Should().BeOfType<CreatedAtRoute<ItemContract>>();
-            var createdResult = (CreatedAtRoute<ItemContract>)result;
+            result.Should().BeOfType<Created<ItemContract>>();
+            var createdResult = (Created<ItemContract>)result;
             var itemContract = createdResult.Value!;
 
             itemContract.Should().BeEquivalentTo(_fixture.ExpectedResult, opt => opt
@@ -1551,8 +1551,8 @@ public class ItemEndpointsIntegrationTests
 
             // Assert
             result.Should().NotBeNull();
-            result.Should().BeOfType<CreatedAtRoute<ItemContract>>();
-            var createdResult = (CreatedAtRoute<ItemContract>)result;
+            result.Should().BeOfType<Created<ItemContract>>();
+            var createdResult = (Created<ItemContract>)result;
             var itemContract = createdResult.Value!;
 
             itemContract.Should().BeEquivalentTo(_fixture.ExpectedResult, opt => opt
@@ -3163,7 +3163,7 @@ public class ItemEndpointsIntegrationTests
             var result = await _fixture.ActAsync();
 
             // Assert
-            result.Should().BeOfType<CreatedAtRoute<Guid>>();
+            result.Should().BeOfType<Created<Guid>>();
 
             using var assertionScope = _fixture.CreateServiceScope();
 
@@ -3201,7 +3201,7 @@ public class ItemEndpointsIntegrationTests
                     .ExcludeItemCycleRef().ExcludeItemTypeId()
                     .Excluding(info => info.Path == "Id" || info.Path == "Comment"));
             newItem.Comment.Should().ContainAll(_fixture.ExpectedItem1.Comment, _fixture.ExpectedItem2.Comment);
-            var returnedId = ((CreatedAtRoute<Guid>)result).Value;
+            var returnedId = ((Created<Guid>)result).Value;
             returnedId.Should().Be(newItem.Id);
 
             // shopping lists

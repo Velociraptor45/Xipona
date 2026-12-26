@@ -25,7 +25,7 @@
                 <!-- upper row -->
                 <div class="d-flex">
                     <div class="h3 pl-1">@Model.Name</div>
-                    <div class="pb-2 pl-1 align-self-end">@(PriceLabelService.GetPriceLabel(CalculatePrice(), Model.QuantityType))</div>
+                    <div class="pb-2 pl-1 align-self-end">@(PriceLabelService.GetPriceLabel(CalculatePrice(), string.Empty))</div>
                 </div>
                 <Button Danger="true"
                         Class="mr-2 ml-auto px-2 remove-item"

@@ -197,7 +197,7 @@ public static class ItemCategoryEndpoints
 
         var contract = contractConverter.ToContract(model);
 
-        return Results.CreatedAtRoute("GetItemCategoryById", new { id = contract.Id }, contract);
+        return Results.Created(new Uri($"/{_routeBase}/{contract.Id}", UriKind.Relative), contract);
     }
 
     private static IEndpointRouteBuilder RegisterDeleteItemCategory(this IEndpointRouteBuilder builder)
