@@ -196,7 +196,7 @@ public static class ManufacturerEndpoints
 
         var contract = contractConverter.ToContract(model);
 
-        return Results.CreatedAtRoute("GetManufacturerById", new { id = contract.Id }, contract);
+        return Results.Created(new Uri($"/{_routeBase}/{contract.Id}", UriKind.Relative), contract);
     }
 
     private static IEndpointRouteBuilder RegisterDeleteManufacturer(this IEndpointRouteBuilder builder)

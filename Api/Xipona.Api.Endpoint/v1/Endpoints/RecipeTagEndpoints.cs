@@ -78,7 +78,8 @@ public static class RecipeTagEndpoints
         {
             var result = await commandDispatcher.DispatchAsync(command, cancellationToken);
             var resultContract = contractConverter.ToContract(result);
-            return Results.CreatedAtRoute("GetAllRecipeTags", new { }, resultContract);
+            
+            return Results.Created(new Uri($"/{_routeBase}/{resultContract.Id}", UriKind.Relative), resultContract);
         }
         catch (DomainException e)
         {

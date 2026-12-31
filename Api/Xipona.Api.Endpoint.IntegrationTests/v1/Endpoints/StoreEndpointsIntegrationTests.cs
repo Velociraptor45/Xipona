@@ -465,8 +465,8 @@ public class StoreEndpointsIntegrationTests
             var result = await _fixture.ActAsync();
 
             // Assert
-            result.Should().BeOfType<CreatedAtRoute<StoreContract>>();
-            var createdResult = result as CreatedAtRoute<StoreContract>;
+            result.Should().BeOfType<Created<StoreContract>>();
+            var createdResult = result as Created<StoreContract>;
             createdResult!.Value.Should().BeEquivalentTo(_fixture.ExpectedResultValue!,
                 opts => opts
                     .Excluding(x => x.Path.EndsWith("Id"))
